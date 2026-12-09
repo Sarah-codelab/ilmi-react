@@ -1,1 +1,92 @@
 @import "tailwindcss";
+
+/*
+ * Design tokens from Figma "UI-ilmi-app (EXT) Final 1 (Copy)", frame 2341:12062.
+ * This block is the ONLY place design values may appear (Constitution VI).
+ * Catalog and Figma mapping: specs/001-design-tokens-components/data-model.md
+ */
+@theme {
+  /* ---------- Colors: remove Tailwind's default palette ---------- */
+  --color-*: initial;
+
+  /* Palette (Figma color/... variables) */
+  --color-white: #ffffff; /* White */
+  --color-neutral-black: #07172d; /* color/neutral/black */
+  --color-neutral-600: #4b5362; /* color/neutral/600 */
+  --color-lavender-400: #9d6ab9; /* color/lavender/400 */
+  --color-seablue-300: #67d3ee; /* color/seablue/300 */
+  --color-darkblue-100: #c0ced8; /* color/dark blue/100 */
+  --color-darkblue-700: #07172d; /* color/dark blue/700 */
+  --color-green: #249f58; /* Green */
+
+  /* Semantic (Figma colors/... variables and unnamed frame values) */
+  --color-text-primary: #07172d; /* colors/text/textPrimary */
+  --color-text-secondary: #4b5362; /* colors/text/textSecondary */
+  --color-text-action: #022b4b; /* colors/text/textActionPrimary */
+  --color-icon-action: #022b4b; /* colors/icon/iconAction */
+  --color-icon-secondary: #9298a5; /* colors/icon/iconSecondary */
+  --color-icon-inverted: #ffffff; /* colors/icon/iconPrimaryInverted */
+  --color-surface-primary: #ffffff; /* colors/surface/surfacePrimary */
+  --color-border-secondary: #dadde3; /* colors/border/borderSecondaryDefault */
+  --color-button-text-social: #121212; /* button-general-text */
+  --color-overlay-action: rgb(2 43 75 / 0.1); /* frame value: icon button, segmented track */
+  --color-track-inactive: rgb(7 23 45 / 0.08); /* frame value: StepProgress inactive */
+  --color-border-outline: rgb(7 23 45 / 0.25); /* frame value: outline button border */
+  --color-error: #d92d20; /* PROVISIONAL: no error state in the frame */
+
+  /* ---------- Fonts ---------- */
+  --font-sans: Arial, Helvetica, sans-serif; /* body/* styles */
+  /* Swap point: Figma uses Loew Next Arabic ExtraBold (licensed). Free fallback for now. */
+  --font-heading: "Readex Pro Variable", Arial, sans-serif;
+  --font-label: "Inter Variable", Arial, sans-serif; /* social button labels */
+
+  /* ---------- Text styles ---------- */
+  --text-body-s: 12px; /* body/S/regular */
+  --text-body-s--line-height: 16px;
+  --text-body-m: 14px; /* body/M/regular */
+  --text-body-m--line-height: 20px;
+  --text-body-l: 16px; /* body/L/regular */
+  --text-body-l--line-height: 24px;
+
+  --text-heading-l: 24px; /* "Join our community" */
+  --text-heading-l--line-height: 1.1;
+  --text-heading-l--letter-spacing: -0.96px;
+  --text-heading-l--font-weight: 700;
+
+  --text-title-m: 14px; /* top bar title, primary button label */
+  --text-title-m--line-height: 20px;
+  --text-title-m--font-weight: 700;
+
+  --text-label-m: 14px; /* segmented control labels */
+  --text-label-m--line-height: 1;
+  --text-label-m--letter-spacing: -0.56px;
+  --text-label-m--font-weight: 700;
+
+  --text-label-s: 12px; /* text-link label */
+  --text-label-s--line-height: 20px;
+  --text-label-s--font-weight: 700;
+
+  --text-label-social: 14px; /* Apple / Google labels */
+  --text-label-social--line-height: normal;
+  --text-label-social--font-weight: 600;
+
+  /* ---------- Spacing: 4px grid (Figma spacing/* are all multiples of 4) ---------- */
+  --spacing: 4px;
+
+  /* ---------- Radius: remove Tailwind defaults ---------- */
+  --radius-*: initial;
+  --radius-xs: 8px; /* radius/xSmall */
+  --radius-sm: 12px; /* radius/radiusS, radius/small */
+  --radius-md: 16px; /* radius/radiusM */
+  --radius-full: 9999px; /* radius/radiusFull (200) and pill shapes */
+
+  /* ---------- Effects ---------- */
+  --shadow-segment: 0 5px 5px rgb(2 43 75 / 0.06); /* selected segment */
+  --blur-glass: 15px; /* icon button, segmented track */
+}
+
+@layer base {
+  body {
+    @apply bg-surface-primary font-sans text-body-l text-text-primary antialiased;
+  }
+}

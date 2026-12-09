@@ -11,10 +11,12 @@ interface PreviewSectionProps {
 export function PreviewSection({ id, title, description, children }: PreviewSectionProps) {
   const headingId = `${id}-heading`
   return (
-    <section aria-labelledby={headingId} className="flex flex-col gap-4">
+    <section aria-labelledby={headingId} className="flex flex-col gap-4 border-t border-border-secondary pt-6">
       <div className="flex flex-col gap-1">
-        <h2 id={headingId}>{title}</h2>
-        {description && <p>{description}</p>}
+        <h2 id={headingId} className="font-heading text-heading-l text-text-primary">
+          {title}
+        </h2>
+        {description && <p className="text-body-m text-text-secondary">{description}</p>}
       </div>
       {children}
     </section>
@@ -31,9 +33,11 @@ interface SampleProps {
 export function Sample({ label, provisional = false, children }: SampleProps) {
   return (
     <figure className="flex flex-col gap-2">
-      <figcaption className="flex flex-wrap items-center gap-2">
+      <figcaption className="flex flex-wrap items-center gap-2 text-body-s text-text-secondary">
         <span>{label}</span>
-        {provisional && <span>provisional</span>}
+        {provisional && (
+          <span className="rounded-full border border-lavender-400 px-2 text-text-action">provisional</span>
+        )}
       </figcaption>
       {children}
     </figure>
