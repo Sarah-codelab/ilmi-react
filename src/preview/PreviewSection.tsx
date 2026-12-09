@@ -32,7 +32,8 @@ interface SampleProps {
 /** One labeled variant or state, e.g. "Button / outline / disabled". */
 export function Sample({ label, provisional = false, children }: SampleProps) {
   return (
-    <figure className="flex flex-col gap-2">
+    // gap-3 leaves room for InputField labels, which sit 8px above the field's top border.
+    <figure className="flex flex-col gap-3">
       <figcaption className="flex flex-wrap items-center gap-2 text-body-s text-text-secondary">
         <span>{label}</span>
         {provisional && (

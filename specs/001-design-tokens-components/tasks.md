@@ -129,15 +129,15 @@ samples respond live (quickstart V3, V4).
 
 ### Implementation for User Story 3
 
-- [ ] T031 [P] [US3] Create src/preview/sections/ButtonSamples.tsx showing primary, outline (with Apple and Google icons) and text-link (with login icon), each in default, disabled and loading, plus full-width vs content-width; mark hover/pressed as "try it" and disabled/loading as provisional
-- [ ] T032 [P] [US3] Create src/preview/sections/IconButtonSamples.tsx showing back and close IconButtons in default and disabled (provisional)
-- [ ] T033 [P] [US3] Create src/preview/sections/InputFieldSamples.tsx showing the Prefix field (flag start slot, arrow end slot, read-only), Phone number, with helper text, with counter, required, error (provisional) and disabled (provisional); samples are live
-- [ ] T034 [P] [US3] Create src/preview/sections/SegmentedControlSamples.tsx showing the Email/Phone control (with icons) live, plus a three-option text-only example
-- [ ] T035 [P] [US3] Create src/preview/sections/StepProgressSamples.tsx showing 4 steps at current 1–4 and an out-of-range example (current 0 and 9)
-- [ ] T036 [P] [US3] Create src/preview/sections/TopBarSamples.tsx showing "Create an account" with both actions, left only, right only, none, and a very long title
-- [ ] T037 [P] [US3] Create src/preview/sections/CompositionSample.tsx assembling the visible parts of the "Create an account" frame (TopBar, StepProgress, SegmentedControl, Prefix + Phone InputFields, primary Button, Apple/Google outline Buttons, Log in text-link) from the components only, labeled as a sample, not a screen (SC-007)
-- [ ] T038 [US3] Add all section components to src/preview/PreviewPage.tsx in a single column at 375px and a two-column grid at `lg:`, keeping PreviewPage.tsx under 200 lines (depends on T031–T037)
-- [ ] T039 [US3] Compare the preview at 375px with `get_screenshot` of node `2341:12062` and of each component node (quickstart V4); fix differences in the component files, not with overrides
+- [X] T031 [P] [US3] Create src/preview/sections/ButtonSamples.tsx showing primary, outline (with Apple and Google icons) and text-link (with login icon), each in default, disabled and loading, plus full-width vs content-width; mark hover/pressed as "try it" and disabled/loading as provisional
+- [X] T032 [P] [US3] Create src/preview/sections/IconButtonSamples.tsx showing back and close IconButtons in default and disabled (provisional)
+- [X] T033 [P] [US3] Create src/preview/sections/InputFieldSamples.tsx showing the Prefix field (flag start slot, arrow end slot, read-only), Phone number, with helper text, with counter, required, error (provisional) and disabled (provisional); samples are live
+- [X] T034 [P] [US3] Create src/preview/sections/SegmentedControlSamples.tsx showing the Email/Phone control (with icons) live, plus a three-option text-only example
+- [X] T035 [P] [US3] Create src/preview/sections/StepProgressSamples.tsx showing 4 steps at current 1–4 and an out-of-range example (current 0 and 9)
+- [X] T036 [P] [US3] Create src/preview/sections/TopBarSamples.tsx showing "Create an account" with both actions, left only, right only, none, and a very long title
+- [X] T037 [P] [US3] Create src/preview/sections/CompositionSample.tsx assembling the visible parts of the "Create an account" frame (TopBar, StepProgress, SegmentedControl, Prefix + Phone InputFields, primary Button, Apple/Google outline Buttons, Log in text-link) from the components only, labeled as a sample, not a screen (SC-007)
+- [X] T038 [US3] Add all section components to src/preview/PreviewPage.tsx in a single column at 375px and a two-column grid at `lg:`, keeping PreviewPage.tsx under 200 lines (depends on T031–T037)
+- [X] T039 [US3] Compare the preview at 375px with `get_screenshot` of node `2341:12062` and of each component node (quickstart V4); fix differences in the component files, not with overrides
 
 **Checkpoint**: Preview page complete and matches Figma at 375px. Commit: `feat: add component preview page`.
 
