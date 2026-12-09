@@ -107,9 +107,9 @@ and forth and confirm values are kept and errors stay with their method — quic
 
 **Independent Test**: 375px screenshot side by side with Figma; no overflow from 320 to 1280px — quickstart V8, V9, V11.
 
-- [ ] T017 [US3] Re-read Figma frame `2341:12062` with the Figma MCP (`get_design_context` with screenshot) and compare it with a 375px screenshot of `/` (headless Chrome renders below 504px only inside a 375px iframe); fix any difference in src/screens/create-account/CreateAccountScreen.tsx using existing tokens only
-- [ ] T018 [P] [US3] Check 320, 768 and 1280px for horizontal overflow (quickstart V11) and fix in src/screens/create-account/CreateAccountScreen.tsx if needed
-- [ ] T019 [P] [US3] Search src/screens for `#[0-9a-fA-F]{3,8}`, `rgb(`, `[0-9]px` and `-[` outside comments and prose (quickstart V9); replace any match with a token in src/screens/create-account/CreateAccountScreen.tsx
+- [X] T017 [US3] Re-read Figma frame `2341:12062` with the Figma MCP (`get_design_context` with screenshot) and compare it with a 375px screenshot of `/` (headless Chrome renders below 504px only inside a 375px iframe); fix any difference in src/screens/create-account/CreateAccountScreen.tsx using existing tokens only
+- [X] T018 [P] [US3] Check 320, 768 and 1280px for horizontal overflow (quickstart V11) and fix in src/screens/create-account/CreateAccountScreen.tsx if needed
+- [X] T019 [P] [US3] Search src/screens for `#[0-9a-fA-F]{3,8}`, `rgb(`, `[0-9]px` and `-[` outside comments and prose (quickstart V9); replace any match with a token in src/screens/create-account/CreateAccountScreen.tsx
 
 **Checkpoint**: Screen matches Figma at 375px. Commit: `fix: align create account screen with figma` (only if changes were needed).
 
