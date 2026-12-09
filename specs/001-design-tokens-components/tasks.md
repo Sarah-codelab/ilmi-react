@@ -37,12 +37,12 @@ Single frontend project: `src/` at the repository root, with tests next to their
 
 **Purpose**: Tooling and cleanup required by the constitution and research decisions.
 
-- [ ] T001 Add `"strict": true` to `compilerOptions` in tsconfig.app.json and tsconfig.node.json, then run `npm run build` and fix any type errors (research R11)
-- [ ] T002 Install dev dependencies `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom` (pick a Vitest major that supports Vite 8), and add `"test": "vitest run"` and `"test:watch": "vitest"` scripts in package.json (research R10)
-- [ ] T003 Add a Vitest `test` block (`environment: 'jsdom'`, `setupFiles: './src/test/setup.ts'`) to vite.config.ts using `vitest/config` types, and create src/test/setup.ts importing `@testing-library/jest-dom/vitest`
-- [ ] T004 [P] Install `@fontsource-variable/readex-pro` and `@fontsource-variable/inter` and import both once at the top of src/main.tsx (research R6)
-- [ ] T005 [P] Create the `cn(...classes: Array<string | false | null | undefined>)` class-joining helper in src/lib/cn.ts (research R12)
-- [ ] T006 Remove the Vite template: delete src/App.css, src/assets/hero.png, src/assets/react.svg, src/assets/vite.svg; reduce src/index.css to `@import "tailwindcss";`; replace src/App.tsx with a component that renders `null` for now (research R13)
+- [X] T001 Add `"strict": true` to `compilerOptions` in tsconfig.app.json and tsconfig.node.json, then run `npm run build` and fix any type errors (research R11)
+- [X] T002 Install dev dependencies `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom` (pick a Vitest major that supports Vite 8), and add `"test": "vitest run"` and `"test:watch": "vitest"` scripts in package.json (research R10)
+- [X] T003 Add a Vitest `test` block (`environment: 'jsdom'`, `setupFiles: './src/test/setup.ts'`) to vite.config.ts using `vitest/config` types, and create src/test/setup.ts importing `@testing-library/jest-dom/vitest`
+- [X] T004 [P] Install `@fontsource-variable/readex-pro` and `@fontsource-variable/inter` and import both once at the top of src/main.tsx (research R6)
+- [X] T005 [P] Create the `cn(...classes: Array<string | false | null | undefined>)` class-joining helper in src/lib/cn.ts (research R12)
+- [X] T006 Remove the Vite template: delete src/App.css, src/assets/hero.png, src/assets/react.svg, src/assets/vite.svg; reduce src/index.css to `@import "tailwindcss";`; replace src/App.tsx with a component that renders `null` for now (research R13)
 
 **Checkpoint**: `npm run lint`, `npm run build` and `npm run test` (no tests yet, passes with no files) succeed. Commit: `chore: strict mode, vitest, fonts, remove vite template`.
 
