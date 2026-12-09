@@ -1,5 +1,7 @@
+import { PreviewPage } from './preview/PreviewPage'
+
 function App() {
-  return null
+  return <PreviewPage />
 }
 
 export default App

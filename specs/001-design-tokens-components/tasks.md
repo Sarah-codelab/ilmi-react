@@ -54,9 +54,9 @@ Single frontend project: `src/` at the repository root, with tests next to their
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T007 Call Figma `get_design_context` on node `2341:12142` for fresh asset URLs and download each icon with `curl -L` into src/assets/icons/ as arrow-left.svg, close.svg, email.svg, phone.svg, arrow-down.svg, login.svg, apple.svg, google.svg, flag-sa.svg; keep each SVG's root width/height; never reference Figma URLs in code (research R9)
-- [ ] T008 [P] Create src/preview/PreviewSection.tsx: a titled `<section>` plus a `Sample` sub-component that renders a visible text label (e.g. "Button / outline / disabled") above its children and an optional "provisional" badge; layout utilities only at this stage
-- [ ] T009 Create src/preview/PreviewPage.tsx (page shell with `<main>`, page heading, a content column that is full width at 375px and centered with a max width at `md:`/`lg:`) and render it from src/App.tsx (depends on T008)
+- [X] T007 Call Figma `get_design_context` on node `2341:12142` for fresh asset URLs and download each icon with `curl -L` into src/assets/icons/ as arrow-left.svg, close.svg, email.svg, phone.svg, arrow-down.svg, login.svg, apple.svg, google.svg, flag-sa.svg; keep each SVG's root width/height; never reference Figma URLs in code (research R9)
+- [X] T008 [P] Create src/preview/PreviewSection.tsx: a titled `<section>` plus a `Sample` sub-component that renders a visible text label (e.g. "Button / outline / disabled") above its children and an optional "provisional" badge; layout utilities only at this stage
+- [X] T009 Create src/preview/PreviewPage.tsx (page shell with `<main>`, page heading, a content column that is full width at 375px and centered with a max width at `md:`/`lg:`) and render it from src/App.tsx (depends on T008)
 
 **Checkpoint**: The dev server shows an empty preview page with no console errors. Commit: `feat: add figma icon assets and preview page shell`.
 
