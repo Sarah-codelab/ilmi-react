@@ -7,7 +7,7 @@ Figma is the source of truth for design (see `.specify/memory/constitution.md`).
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Start the dev server. The default view is the component preview page. |
+| `npm run dev` | Start the dev server. `/` shows the Create an account screen; `/?preview` shows the component preview. |
 | `npm run test` | Run the logic and form tests once (Vitest + React Testing Library). |
 | `npm run test:watch` | Run tests in watch mode. |
 | `npm run lint` | Run ESLint. |
@@ -48,7 +48,19 @@ Every heading, title and button label uses `font-heading`, so nothing else needs
 `src/components/ui/` exports `Button`, `IconButton`, `InputField`, `SegmentedControl`,
 `StepProgress` and `TopBar` from `src/components/ui/index.ts`. Props are documented in
 `specs/001-design-tokens-components/contracts/components.md`. Icons are SVG files exported
-from Figma in `src/assets/icons/`.
+from Figma in `src/assets/icons/`, wrapped as React components in `src/components/icons.tsx`. `InputField` accepts `ref` (React 19 ref-as-prop) so screens can focus a field.
+
+## Screens
+
+Each screen lives in `src/screens/<screen>/` with its own logic and tests, and is built only from the shared components and tokens.
+
+- **Create an account** (`src/screens/create-account/`, Figma frame `2341:12062`): sign-up step 1 of 4. Phone (default, Saudi +966) or Email, switched with the segmented control.
+  - `validation.ts`: format-only rules as pure functions (phone: 9 digits starting with 5, with `0`, `+966` or `00966` accepted; email: one `@` and a dotted domain).
+  - `useCreateAccountForm.ts`: validate on submit, then live; focus the invalid field; simulated 1-second send, then a confirmation. Nothing is sent: there is no backend yet.
+  - Back, close, Apple, Google and Log in are placeholders until routing and authentication exist.
+  - Spec and validation results: `specs/002-create-account-screen/`.
+
+There is no router yet: `src/App.tsx` shows the screen, or the lazily loaded preview when the URL has `?preview`.
 
 ## Waiting for designer confirmation
 
@@ -59,6 +71,8 @@ marked "provisional" on the preview page:
 - Disabled state (40% opacity) and loading state (spinner)
 - Error state and the `--color-error` red (`#D92D20`)
 - The heading font stand-in (see above)
+- Create an account: the Email mode field (one field, placeholder "Email address") and the
+  confirmation box are not in the Figma frame
 - Some Figma border and fill colors are below the 3:1 contrast guideline for UI elements;
   see `specs/001-design-tokens-components/validation.md`
 

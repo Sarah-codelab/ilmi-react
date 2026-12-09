@@ -117,9 +117,9 @@ and forth and confirm values are kept and errors stay with their method — quic
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T020 Run the keyboard and screen-reader checks (quickstart V10): tab order through the whole screen, focus moves to the invalid field, errors linked to fields, confirmation in a live region; fix in src/screens/create-account/CreateAccountScreen.tsx
-- [ ] T021 [P] Update README.md: `/` is the Create an account screen, the preview is at `/?preview`, screens live in `src/screens/`, and the provisional email-mode and confirmation looks await the designer
-- [ ] T022 Run `npm run lint`, `npm run build`, `npm run test` and quickstart V1–V12; record results in specs/002-create-account-screen/validation.md
+- [X] T020 Run the keyboard and screen-reader checks (quickstart V10): tab order through the whole screen, focus moves to the invalid field, errors linked to fields, confirmation in a live region; fix in src/screens/create-account/CreateAccountScreen.tsx
+- [X] T021 [P] Update README.md: `/` is the Create an account screen, the preview is at `/?preview`, screens live in `src/screens/`, and the provisional email-mode and confirmation looks await the designer
+- [X] T022 Run `npm run lint`, `npm run build`, `npm run test` and quickstart V1–V12; record results in specs/002-create-account-screen/validation.md
 
 **Checkpoint**: All gates pass. Commit: `docs: validation results for create account screen`.
 
