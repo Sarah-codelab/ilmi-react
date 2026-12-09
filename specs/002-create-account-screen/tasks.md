@@ -88,14 +88,14 @@ and forth and confirm values are kept and errors stay with their method — quic
 
 ### Tests for User Story 2
 
-- [ ] T012 [P] [US2] Add table-driven tests to src/screens/create-account/validation.test.ts for `validateEmail` and `normalizeEmail`, covering every example in data-model.md › EmailAddress (EmailAddress.raw → EmailAddress.normalized, validation table)
-- [ ] T013 [P] [US2] Add behavior tests to src/screens/create-account/CreateAccountScreen.test.tsx: selecting Email (click and ArrowLeft) shows one "Email address" field and hides the phone fields; values are kept per method when switching back and forth; a phone error is not shown in email mode; empty and `name@` submits show `email.required` / `email.invalid` and focus the email input; `name@example.com` leads to a confirmation naming the address; switching method clears a confirmation and cancels a pending send
+- [X] T012 [P] [US2] Add table-driven tests to src/screens/create-account/validation.test.ts for `validateEmail` and `normalizeEmail`, covering every example in data-model.md › EmailAddress (EmailAddress.raw → EmailAddress.normalized, validation table)
+- [X] T013 [P] [US2] Add behavior tests to src/screens/create-account/CreateAccountScreen.test.tsx: selecting Email (click and ArrowLeft) shows one "Email address" field and hides the phone fields; values are kept per method when switching back and forth; a phone error is not shown in email mode; empty and `name@` submits show `email.required` / `email.invalid` and focus the email input; `name@example.com` leads to a confirmation naming the address; switching method clears a confirmation and cancels a pending send
 
 ### Implementation for User Story 2
 
-- [ ] T014 [US2] Add `validateEmail`, `normalizeEmail` and `errorMessages.email` to src/screens/create-account/validation.ts per data-model.md › EmailAddress (EmailAddress.normalized) and › Error messages; make T012 pass
-- [ ] T015 [US2] Extend src/screens/create-account/useCreateAccountForm.ts with `setMethod` and the email path per data-model.md › State transitions (keep CreateAccountFormState.values per method, show only the current method's error, cancel the timer and clear CreateAccountFormState.request on switch); email produces CodeRequest.value via `normalizeEmail`
-- [ ] T016 [US2] Wire the SegmentedControl (Email / Phone with icons, label "Sign-up method") and the Email mode field (`aria-label` and placeholder "Email address", `type="email"`, `autoComplete="email"`, `ref` for focus) into src/screens/create-account/CreateAccountScreen.tsx (research R10); make T013 pass
+- [X] T014 [US2] Add `validateEmail`, `normalizeEmail` and `errorMessages.email` to src/screens/create-account/validation.ts per data-model.md › EmailAddress (EmailAddress.normalized) and › Error messages; make T012 pass
+- [X] T015 [US2] Extend src/screens/create-account/useCreateAccountForm.ts with `setMethod` and the email path per data-model.md › State transitions (keep CreateAccountFormState.values per method, show only the current method's error, cancel the timer and clear CreateAccountFormState.request on switch); email produces CodeRequest.value via `normalizeEmail`
+- [X] T016 [US2] Wire the SegmentedControl (Email / Phone with icons, label "Sign-up method") and the Email mode field (`aria-label` and placeholder "Email address", `type="email"`, `autoComplete="email"`, `ref` for focus) into src/screens/create-account/CreateAccountScreen.tsx (research R10); make T013 pass
 
 **Checkpoint**: Both methods work; all tests pass. Commit: `feat: email sign-up and method switching`.
 

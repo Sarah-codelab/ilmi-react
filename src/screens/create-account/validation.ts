@@ -33,9 +33,26 @@ export function formatPhoneForDisplay(national: string): string {
   return `+966 ${national.slice(0, 2)} ${national.slice(2, 5)} ${national.slice(5)}`
 }
 
-export const errorMessages = {
+/** One @, something before it, a domain with at least one dot, no spaces. */
+const EMAIL_FORMAT = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+export function normalizeEmail(raw: string): string {
+  return raw.trim()
+}
+
+export function validateEmail(raw: string): FieldError | null {
+  const email = normalizeEmail(raw)
+  if (email === '') return 'required'
+  return EMAIL_FORMAT.test(email) ? null : 'invalid'
+}
+
+export const errorMessages: Record<SignUpMethod, Record<FieldError, string>> = {
   phone: {
     required: 'Enter your phone number',
     invalid: 'Enter a valid Saudi mobile number (9 digits starting with 5)',
   },
-} satisfies Partial<Record<SignUpMethod, Record<FieldError, string>>>
+  email: {
+    required: 'Enter your email address',
+    invalid: 'Enter a valid email address',
+  },
+}

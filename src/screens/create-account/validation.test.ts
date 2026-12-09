@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { errorMessages, formatPhoneForDisplay, normalizePhone, validatePhone } from './validation'
+import {
+  errorMessages,
+  formatPhoneForDisplay,
+  normalizeEmail,
+  normalizePhone,
+  validateEmail,
+  validatePhone,
+} from './validation'
 
 // Examples from specs/002-create-account-screen/data-model.md › PhoneNumber
 describe('normalizePhone', () => {
@@ -55,6 +62,37 @@ describe('validatePhone', () => {
 describe('formatPhoneForDisplay', () => {
   it('formats the 9 national digits with the +966 prefix', () => {
     expect(formatPhoneForDisplay('512345678')).toBe('+966 51 234 5678')
+  })
+})
+
+// Examples from specs/002-create-account-screen/data-model.md › EmailAddress
+describe('validateEmail', () => {
+  it.each(['', '  '])('reports %j as required', (raw) => {
+    expect(validateEmail(raw)).toBe('required')
+  })
+
+  it.each(['name@', 'name example.com', 'name@example', '@example.com', 'a@b@c.com', 'na me@example.com'])(
+    'reports %j as invalid',
+    (raw) => {
+      expect(validateEmail(raw)).toBe('invalid')
+    },
+  )
+
+  it.each(['name@example.com', '  name@example.com  ', 'a.b+c@sub.example.org'])('accepts %j', (raw) => {
+    expect(validateEmail(raw)).toBeNull()
+  })
+})
+
+describe('normalizeEmail', () => {
+  it('trims surrounding spaces', () => {
+    expect(normalizeEmail('  name@example.com  ')).toBe('name@example.com')
+  })
+})
+
+describe('errorMessages.email', () => {
+  it('has the messages from the spec', () => {
+    expect(errorMessages.email.required).toBe('Enter your email address')
+    expect(errorMessages.email.invalid).toBe('Enter a valid email address')
   })
 })
 

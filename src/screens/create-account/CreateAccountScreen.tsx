@@ -4,12 +4,15 @@ import {
   ArrowDownIcon,
   ArrowLeftIcon,
   CloseIcon,
+  EmailIcon,
   FlagSaIcon,
   GoogleIcon,
   LoginIcon,
+  PhoneIcon,
 } from '../../components/icons'
-import { Button, IconButton, InputField, StepProgress, TopBar } from '../../components/ui'
+import { Button, IconButton, InputField, SegmentedControl, StepProgress, TopBar } from '../../components/ui'
 import { useCreateAccountForm } from './useCreateAccountForm'
+import type { SignUpMethod } from './validation'
 
 /**
  * Sign-up step 1 of 4 (Figma 2341:12062). Built only from shared components and tokens.
@@ -17,12 +20,13 @@ import { useCreateAccountForm } from './useCreateAccountForm'
  */
 export function CreateAccountScreen() {
   const form = useCreateAccountForm()
-  const phoneRef = useRef<HTMLInputElement>(null)
+  // Only one contact field is shown at a time, so one ref serves both.
+  const fieldRef = useRef<HTMLInputElement>(null)
   // Focus after the error has rendered, so screen readers read it with the field.
   const [focusRequest, setFocusRequest] = useState(0)
 
   useEffect(() => {
-    if (focusRequest > 0) phoneRef.current?.focus()
+    if (focusRequest > 0) fieldRef.current?.focus()
   }, [focusRequest])
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -53,27 +57,51 @@ export function CreateAccountScreen() {
 
         <div className="flex flex-col gap-18 px-4 pt-2">
           <form noValidate className="flex flex-col gap-6" aria-label="Create an account" onSubmit={handleSubmit}>
-            <div className="flex items-start gap-2">
+            <SegmentedControl<SignUpMethod>
+              label="Sign-up method"
+              value={form.method}
+              onChange={form.setMethod}
+              options={[
+                { value: 'email', label: 'Email', icon: <EmailIcon /> },
+                { value: 'phone', label: 'Phone', icon: <PhoneIcon /> },
+              ]}
+            />
+
+            {form.method === 'email' ? (
+              // Email mode is not in the Figma frame: mirrors the phone field (provisional, research R10).
               <InputField
-                className="w-34 shrink-0"
-                label="Prefix"
-                value="+966"
-                readOnly
-                startSlot={<FlagSaIcon />}
-                endSlot={<ArrowDownIcon />}
-              />
-              <InputField
-                ref={phoneRef}
-                className="min-w-0 flex-1"
-                aria-label="Phone number"
-                placeholder="Phone number"
-                inputMode="tel"
-                autoComplete="tel-national"
+                ref={fieldRef}
+                aria-label="Email address"
+                placeholder="Email address"
+                type="email"
+                autoComplete="email"
                 value={form.value}
                 onChange={(event) => form.setValue(event.target.value)}
                 error={form.error ?? undefined}
               />
-            </div>
+            ) : (
+              <div className="flex items-start gap-2">
+                <InputField
+                  className="w-34 shrink-0"
+                  label="Prefix"
+                  value="+966"
+                  readOnly
+                  startSlot={<FlagSaIcon />}
+                  endSlot={<ArrowDownIcon />}
+                />
+                <InputField
+                  ref={fieldRef}
+                  className="min-w-0 flex-1"
+                  aria-label="Phone number"
+                  placeholder="Phone number"
+                  inputMode="tel"
+                  autoComplete="tel-national"
+                  value={form.value}
+                  onChange={(event) => form.setValue(event.target.value)}
+                  error={form.error ?? undefined}
+                />
+              </div>
+            )}
 
             <div className="flex flex-col">
               <Button type="submit" fullWidth loading={form.status === 'submitting'}>

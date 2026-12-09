@@ -34,6 +34,97 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
+const EMAIL_REQUIRED = 'Enter your email address'
+const EMAIL_INVALID = 'Enter a valid email address'
+
+describe('CreateAccountScreen — method switching and email', () => {
+  const email = () => screen.getByRole('textbox', { name: 'Email address' })
+  const radio = (name: 'Email' | 'Phone') => screen.getByRole('radio', { name })
+
+  it('selects Phone by default', () => {
+    setup()
+    expect(screen.getByRole('radiogroup', { name: 'Sign-up method' })).toBeInTheDocument()
+    expect(radio('Phone')).toHaveAttribute('aria-checked', 'true')
+    expect(screen.queryByRole('textbox', { name: 'Email address' })).not.toBeInTheDocument()
+  })
+
+  it('shows one email field instead of the phone fields when Email is clicked', async () => {
+    const { user } = setup()
+    await user.click(radio('Email'))
+    expect(radio('Email')).toHaveAttribute('aria-checked', 'true')
+    expect(email()).toHaveAttribute('type', 'email')
+    expect(screen.queryByRole('textbox', { name: 'Phone number' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('textbox', { name: 'Prefix' })).not.toBeInTheDocument()
+  })
+
+  it('switches with the arrow keys', async () => {
+    const { user } = setup()
+    radio('Phone').focus()
+    await user.keyboard('{ArrowLeft}')
+    expect(radio('Email')).toHaveAttribute('aria-checked', 'true')
+    expect(email()).toBeInTheDocument()
+  })
+
+  it('keeps the value typed for each method', async () => {
+    const { user, phone } = setup()
+    await user.type(phone(), '5123')
+    await user.click(radio('Email'))
+    await user.type(email(), 'a@b')
+    await user.click(radio('Phone'))
+    expect(phone()).toHaveValue('5123')
+    await user.click(radio('Email'))
+    expect(email()).toHaveValue('a@b')
+  })
+
+  it("does not show one method's error in the other method", async () => {
+    const { user, phone, submitButton } = setup()
+    await user.click(submitButton())
+    expect(phone()).toHaveAccessibleDescription(PHONE_REQUIRED)
+
+    await user.click(radio('Email'))
+    expect(email()).not.toHaveAttribute('aria-invalid')
+    expect(screen.queryByText(PHONE_REQUIRED)).not.toBeInTheDocument()
+  })
+
+  it('shows email errors on submit and focuses the email field', async () => {
+    const { user, submitButton } = setup()
+    await user.click(radio('Email'))
+    await user.click(submitButton())
+    expect(email()).toHaveAccessibleDescription(EMAIL_REQUIRED)
+    expect(email()).toHaveFocus()
+
+    await user.type(email(), 'name@{Enter}')
+    expect(email()).toHaveAccessibleDescription(EMAIL_INVALID)
+  })
+
+  it('confirms a valid email address, trimmed', async () => {
+    const { user } = setup()
+    await user.click(radio('Email'))
+    await user.type(email(), '  name@example.com  {Enter}')
+    finishSend()
+    expect(screen.getByRole('status')).toHaveTextContent("We've sent a verification code to name@example.com.")
+  })
+
+  it('clears the confirmation when the method is switched', async () => {
+    const { user, phone } = setup()
+    await user.type(phone(), '512345678{Enter}')
+    finishSend()
+    expect(screen.getByRole('status')).toHaveTextContent('+966 51 234 5678')
+
+    await user.click(radio('Email'))
+    expect(screen.getByRole('status')).toHaveTextContent('')
+  })
+
+  it('cancels a pending send when the method is switched', async () => {
+    const { user, phone, submitButton } = setup()
+    await user.type(phone(), '512345678{Enter}')
+    await user.click(radio('Email'))
+    expect(submitButton()).not.toHaveAttribute('aria-busy')
+    finishSend()
+    expect(screen.getByRole('status')).toHaveTextContent('')
+  })
+})
+
 describe('CreateAccountScreen — phone', () => {
   it('shows the Saudi prefix and an empty phone field by default', () => {
     const { phone } = setup()
