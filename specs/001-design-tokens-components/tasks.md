@@ -147,12 +147,12 @@ samples respond live (quickstart V3, V4).
 
 **Purpose**: Accessibility, responsiveness and final validation across all stories.
 
-- [ ] T040 Run the keyboard check (quickstart V5) on the preview page and fix focus order, focus visibility or key handling in the affected files under src/components/ui/
-- [ ] T041 Run the contrast check (quickstart V8) and record results, including any Figma color below the threshold for the designer, in specs/001-design-tokens-components/validation.md
-- [ ] T042 [P] Run the responsive check at 320px, 768px and 1280px (quickstart V6) and fix overflow in src/preview/ or src/components/ui/
-- [ ] T043 [P] Run the font swap check (quickstart V9) by temporarily changing `--font-heading` in src/index.css, then revert it
-- [ ] T044 [P] Replace the Vite template text in README.md with project scripts (`dev`, `test`, `lint`, `build`), where tokens live (`src/index.css` `@theme`), how to swap the heading font, and the provisional states awaiting designer confirmation
-- [ ] T045 Run `npm run lint`, `npm run build` and `npm run test` and complete all quickstart checks V1–V9, recording outcomes in specs/001-design-tokens-components/validation.md
+- [X] T040 Run the keyboard check (quickstart V5) on the preview page and fix focus order, focus visibility or key handling in the affected files under src/components/ui/
+- [X] T041 Run the contrast check (quickstart V8) and record results, including any Figma color below the threshold for the designer, in specs/001-design-tokens-components/validation.md
+- [X] T042 [P] Run the responsive check at 320px, 768px and 1280px (quickstart V6) and fix overflow in src/preview/ or src/components/ui/
+- [X] T043 [P] Run the font swap check (quickstart V9) by temporarily changing `--font-heading` in src/index.css, then revert it
+- [X] T044 [P] Replace the Vite template text in README.md with project scripts (`dev`, `test`, `lint`, `build`), where tokens live (`src/index.css` `@theme`), how to swap the heading font, and the provisional states awaiting designer confirmation
+- [X] T045 Run `npm run lint`, `npm run build` and `npm run test` and complete all quickstart checks V1–V9, recording outcomes in specs/001-design-tokens-components/validation.md
 
 **Checkpoint**: All gates pass. Commit: `docs: add validation results and readme`.
 

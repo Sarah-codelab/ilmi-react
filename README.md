@@ -1,75 +1,68 @@
-# React + TypeScript + Vite
+# ilmi-react
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Web app for ilmi, built with Vite, React 19, TypeScript (strict) and Tailwind CSS v4.
+Figma is the source of truth for design (see `.specify/memory/constitution.md`).
 
-Currently, two official plugins are available:
+## Scripts
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the dev server. The default view is the component preview page. |
+| `npm run test` | Run the logic and form tests once (Vitest + React Testing Library). |
+| `npm run test:watch` | Run tests in watch mode. |
+| `npm run lint` | Run ESLint. |
+| `npm run build` | Type-check in strict mode and build for production. |
+| `npm run preview` | Serve the production build locally. |
 
-## React Compiler
+## Design tokens
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+All design values (colors, fonts, text styles, spacing, radius, shadow, blur) live in the
+`@theme` block of [`src/index.css`](src/index.css), copied from the Figma file
+"UI-ilmi-app (EXT) Final 1 (Copy)". Tailwind's default color palette and radius scale are
+removed, so only these tokens can be used.
 
-## Expanding the ESLint configuration
+- Colors: `bg-seablue-300`, `text-text-primary`, `border-border-secondary`, ...
+- Text styles: `text-body-s|m|l`, `text-heading-l`, `text-title-m`, `text-label-m|s|social`
+- Fonts: `font-sans` (Arial), `font-heading`, `font-label` (Inter)
+- Spacing: Tailwind's numeric scale on a 4px grid (Figma 16px = `p-4`)
+- Radius: `rounded-xs` 8, `rounded-sm` 12, `rounded-md` 16, `rounded-full`
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Never put raw colors, pixel values or arbitrary-value classes (`bg-[#...]`, `p-[13px]`) in
+components. If Figma has a value that is missing, add it to `@theme` first. The full catalog
+with Figma names is in `specs/001-design-tokens-components/data-model.md`, and the preview
+page shows every token with its live value.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Swapping the heading font
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Figma uses Loew Next Arabic ExtraBold, which is licensed. Until it is available, the free
+**Readex Pro** is used as a stand-in. To switch:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Add the licensed font files (for example in `src/assets/fonts/`) with an `@font-face` rule.
+2. Change the one line `--font-heading: ...;` in `src/index.css`.
+3. Remove the `@fontsource-variable/readex-pro` import from `src/main.tsx` and uninstall it.
 
-```
+Every heading, title and button label uses `font-heading`, so nothing else needs editing.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Shared components
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+`src/components/ui/` exports `Button`, `IconButton`, `InputField`, `SegmentedControl`,
+`StepProgress` and `TopBar` from `src/components/ui/index.ts`. Props are documented in
+`specs/001-design-tokens-components/contracts/components.md`. Icons are SVG files exported
+from Figma in `src/assets/icons/`.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Waiting for designer confirmation
 
-```
+These are derived from existing tokens because the Figma frame does not show them. They are
+marked "provisional" on the preview page:
+
+- Hover and pressed states (slightly darker) for all buttons and segments
+- Disabled state (40% opacity) and loading state (spinner)
+- Error state and the `--color-error` red (`#D92D20`)
+- The heading font stand-in (see above)
+- Some Figma border and fill colors are below the 3:1 contrast guideline for UI elements;
+  see `specs/001-design-tokens-components/validation.md`
+
+## Project workflow
+
+Features follow Spec Kit: `/speckit-specify` → `/speckit-plan` → `/speckit-tasks` →
+`/speckit-implement`. Specs live in `specs/`.
