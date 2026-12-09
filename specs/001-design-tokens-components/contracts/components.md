@@ -112,7 +112,7 @@ inactive `bg-track-inactive`. Semantics: `role="progressbar"` with `aria-valuemi
 `aria-valuemax={total}`, `aria-valuenow={current}`, `aria-valuetext="Step 1 of 4"`.
 
 Pure helper exported for tests: `getSegments(total, current): boolean[]` in
-`src/components/ui/stepProgress.ts`.
+`src/components/ui/getSegments.ts`.
 
 ## TopBar — `src/components/ui/TopBar.tsx`
 

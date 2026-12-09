@@ -108,8 +108,8 @@ src/
 │       ├── SegmentedControl.tsx
 │       ├── SegmentedControl.test.tsx
 │       ├── StepProgress.tsx
-│       ├── stepProgress.ts            # getSegments(total, current) pure helper
-│       ├── stepProgress.test.ts
+│       ├── getSegments.ts             # getSegments(total, current) pure helper
+│       ├── getSegments.test.ts
 │       ├── TopBar.tsx
 │       ├── TopBar.test.tsx
 │       └── index.ts                   # barrel export

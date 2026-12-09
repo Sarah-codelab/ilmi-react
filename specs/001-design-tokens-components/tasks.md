@@ -96,23 +96,23 @@ component rendered at 375px matches its Figma node (quickstart V4).
 
 > Write these first and confirm they fail before implementing the component.
 
-- [ ] T017 [P] [US2] Write unit tests for `getSegments(total, current)` in src/components/ui/stepProgress.test.ts covering normal values, `current` below 1 and above `total`, and `total` below 1, per data-model.md › State rules › StepProgress
-- [ ] T018 [P] [US2] Write tests in src/components/ui/Button.test.tsx: click fires by default; no click when `disabled`; no click and `aria-busy="true"` with accessible name kept when `loading`; default `type="button"`, per data-model.md › State rules › Button
-- [ ] T019 [P] [US2] Write tests in src/components/ui/InputField.test.tsx: label is the accessible name; `error` sets `aria-invalid`, replaces helper text and is linked via `aria-describedby`; counter shows and updates `n/max` while typing with `showCounter` + `maxLength`; `disabled` blocks typing; required marker shown, per data-model.md › State rules › InputField
-- [ ] T020 [P] [US2] Write tests in src/components/ui/SegmentedControl.test.tsx: `radiogroup` with one `aria-checked` radio; first option selected when `value` is missing or unknown; click and arrow keys change selection and call `onChange`, per data-model.md › State rules › SegmentedControl
-- [ ] T021 [P] [US2] Write tests in src/components/ui/TopBar.test.tsx: title rendered as a heading; left/right actions rendered only when provided, per data-model.md › State rules › TopBar
+- [X] T017 [P] [US2] Write unit tests for `getSegments(total, current)` in src/components/ui/getSegments.test.ts covering normal values, `current` below 1 and above `total`, and `total` below 1, per data-model.md › State rules › StepProgress
+- [X] T018 [P] [US2] Write tests in src/components/ui/Button.test.tsx: click fires by default; no click when `disabled`; no click and `aria-busy="true"` with accessible name kept when `loading`; default `type="button"`, per data-model.md › State rules › Button
+- [X] T019 [P] [US2] Write tests in src/components/ui/InputField.test.tsx: label is the accessible name; `error` sets `aria-invalid`, replaces helper text and is linked via `aria-describedby`; counter shows and updates `n/max` while typing with `showCounter` + `maxLength`; `disabled` blocks typing; required marker shown, per data-model.md › State rules › InputField
+- [X] T020 [P] [US2] Write tests in src/components/ui/SegmentedControl.test.tsx: `radiogroup` with one `aria-checked` radio; first option selected when `value` is missing or unknown; click and arrow keys change selection and call `onChange`, per data-model.md › State rules › SegmentedControl
+- [X] T021 [P] [US2] Write tests in src/components/ui/TopBar.test.tsx: title rendered as a heading; left/right actions rendered only when provided, per data-model.md › State rules › TopBar
 
 ### Implementation for User Story 2
 
-- [ ] T022 [P] [US2] Implement IconButton in src/components/ui/IconButton.tsx per contracts/components.md › IconButton (Figma `2341:12168`, `2341:12176`), with focus-visible ring and provisional hover/pressed/disabled styles from research R5
-- [ ] T023 [P] [US2] Implement Button with `primary`, `outline` and `text-link` variants, icons, `fullWidth` and `loading` (built-in `animate-spin` ring) in src/components/ui/Button.tsx per contracts/components.md › Button (Figma `2341:12253`, `2341:12261`, `2341:12268`) and data-model.md › Component variant & state › Button; make T018 pass
-- [ ] T024 [P] [US2] Implement the pure `getSegments(total, current): boolean[]` helper in src/components/ui/stepProgress.ts; make T017 pass
-- [ ] T025 [US2] Implement StepProgress with `role="progressbar"` and `aria-valuetext="Step n of total"` in src/components/ui/StepProgress.tsx per contracts/components.md › StepProgress (Figma `2341:12179`), using `getSegments` (depends on T024)
-- [ ] T026 [US2] Implement TopBar as `<header>` with `<h1>` title, single-line ellipsis and `size-10` placeholders that keep the title centered in src/components/ui/TopBar.tsx per contracts/components.md › TopBar (Figma `2341:12167`); make T021 pass (depends on T022)
-- [ ] T027 [P] [US2] Implement InputField with border label, start/end slots, helper, error (`--color-error`), counter, required marker, and controlled/uncontrolled use in src/components/ui/InputField.tsx per contracts/components.md › InputField (Figma `2341:12205`, `2341:12223`), using `useId` for label and description IDs; make T019 pass
-- [ ] T028 [P] [US2] Implement the generic `SegmentedControl<T>` with radio-group semantics, roving focus and arrow-key selection in src/components/ui/SegmentedControl.tsx per contracts/components.md › SegmentedControl (Figma `2341:12191`); make T020 pass
-- [ ] T029 [US2] Create the barrel export for all six components and their prop types in src/components/ui/index.ts
-- [ ] T030 [US2] Run `npm run test`, `npm run lint` and `npm run build`; search src/components for `#[0-9a-fA-F]{3,8}`, `rgb(`, `[0-9]px`, `-[` and replace any match with a token
+- [X] T022 [P] [US2] Implement IconButton in src/components/ui/IconButton.tsx per contracts/components.md › IconButton (Figma `2341:12168`, `2341:12176`), with focus-visible ring and provisional hover/pressed/disabled styles from research R5
+- [X] T023 [P] [US2] Implement Button with `primary`, `outline` and `text-link` variants, icons, `fullWidth` and `loading` (built-in `animate-spin` ring) in src/components/ui/Button.tsx per contracts/components.md › Button (Figma `2341:12253`, `2341:12261`, `2341:12268`) and data-model.md › Component variant & state › Button; make T018 pass
+- [X] T024 [P] [US2] Implement the pure `getSegments(total, current): boolean[]` helper in src/components/ui/getSegments.ts (renamed from the planned stepProgress.ts, which clashed with StepProgress.tsx on case-insensitive file systems); make T017 pass
+- [X] T025 [US2] Implement StepProgress with `role="progressbar"` and `aria-valuetext="Step n of total"` in src/components/ui/StepProgress.tsx per contracts/components.md › StepProgress (Figma `2341:12179`), using `getSegments` (depends on T024)
+- [X] T026 [US2] Implement TopBar as `<header>` with `<h1>` title, single-line ellipsis and `size-10` placeholders that keep the title centered in src/components/ui/TopBar.tsx per contracts/components.md › TopBar (Figma `2341:12167`); make T021 pass (depends on T022)
+- [X] T027 [P] [US2] Implement InputField with border label, start/end slots, helper, error (`--color-error`), counter, required marker, and controlled/uncontrolled use in src/components/ui/InputField.tsx per contracts/components.md › InputField (Figma `2341:12205`, `2341:12223`), using `useId` for label and description IDs; make T019 pass
+- [X] T028 [P] [US2] Implement the generic `SegmentedControl<T>` with radio-group semantics, roving focus and arrow-key selection in src/components/ui/SegmentedControl.tsx per contracts/components.md › SegmentedControl (Figma `2341:12191`); make T020 pass
+- [X] T029 [US2] Create the barrel export for all six components and their prop types in src/components/ui/index.ts
+- [X] T030 [US2] Run `npm run test`, `npm run lint` and `npm run build`; search src/components for `#[0-9a-fA-F]{3,8}`, `rgb(`, `[0-9]px`, `-[` and replace any match with a token
 
 **Checkpoint**: All component tests pass; no raw values. Commit after each finished component (e.g. `feat(ui): add Button component`), per the constitution workflow.
 
@@ -197,7 +197,7 @@ samples respond live (quickstart V3, V4).
 
 ```bash
 # Tests together:
-Task: "Write getSegments unit tests in src/components/ui/stepProgress.test.ts"
+Task: "Write getSegments unit tests in src/components/ui/getSegments.test.ts"
 Task: "Write Button tests in src/components/ui/Button.test.tsx"
 Task: "Write InputField tests in src/components/ui/InputField.test.tsx"
 Task: "Write SegmentedControl tests in src/components/ui/SegmentedControl.test.tsx"
@@ -206,7 +206,7 @@ Task: "Write TopBar tests in src/components/ui/TopBar.test.tsx"
 # Independent components together:
 Task: "Implement IconButton in src/components/ui/IconButton.tsx"
 Task: "Implement Button in src/components/ui/Button.tsx"
-Task: "Implement getSegments in src/components/ui/stepProgress.ts"
+Task: "Implement getSegments in src/components/ui/getSegments.ts"
 Task: "Implement InputField in src/components/ui/InputField.tsx"
 Task: "Implement SegmentedControl in src/components/ui/SegmentedControl.tsx"
 ```
