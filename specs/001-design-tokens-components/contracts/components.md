@@ -48,7 +48,7 @@ Look: 40 × 40, `rounded-full`, `bg-overlay-action`, `backdrop-blur-glass`, padd
 Figma: `2341:12205` (Prefix, with start slot and dropdown), `2341:12223` (Phone number).
 
 ```ts
-interface InputFieldProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {
+interface InputFieldProps extends Omit<React.ComponentPropsWithRef<'input'>, 'size'> {
   label?: string              // shown on the top border; also the accessible label
   startSlot?: React.ReactNode // e.g. flag icon
   endSlot?: React.ReactNode   // e.g. dropdown arrow, clear button
@@ -65,6 +65,7 @@ text `text-body-l text-text-primary`; label `text-body-s text-text-secondary` on
 below with gap 4. When no `label` is given, an `aria-label` MUST be passed.
 
 Controlled (`value` + `onChange`) and uncontrolled (`defaultValue`) use are both supported.
+`ref` is passed to the `<input>` (added in feature 002 so screens can focus a field with an error).
 A selector look (Prefix) is an `InputField` with `readOnly` + `endSlot` arrow, or the screen
 wraps it in its own picker later.
 

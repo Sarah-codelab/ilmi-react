@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { useState } from 'react'
+import { createRef, useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { InputField } from './InputField'
 
@@ -67,6 +67,14 @@ describe('InputField', () => {
     render(<InputField label="Name" required />)
     expect(screen.getByText('*')).toBeInTheDocument()
     expect(screen.getByRole('textbox', { name: /Name/ })).toBeRequired()
+  })
+
+  it('passes ref to the input so screens can focus it', () => {
+    const ref = createRef<HTMLInputElement>()
+    render(<InputField label="Phone number" ref={ref} />)
+    expect(ref.current).toBe(screen.getByRole('textbox', { name: 'Phone number' }))
+    ref.current?.focus()
+    expect(screen.getByRole('textbox')).toHaveFocus()
   })
 
   it('renders start and end slots', () => {

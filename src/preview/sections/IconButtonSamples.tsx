@@ -1,5 +1,5 @@
 import { IconButton } from '../../components/ui'
-import { ArrowLeftIcon, CloseIcon } from '../icons'
+import { ArrowLeftIcon, CloseIcon } from '../../components/icons'
 import { PreviewSection, Sample } from '../PreviewSection'
 
 export function IconButtonSamples() {
