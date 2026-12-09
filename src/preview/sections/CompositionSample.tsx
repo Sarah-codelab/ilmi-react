@@ -10,7 +10,7 @@ import {
   GoogleIcon,
   LoginIcon,
   PhoneIcon,
-} from '../icons'
+} from '../../components/icons'
 import { PreviewSection } from '../PreviewSection'
 
 type Method = 'email' | 'phone'

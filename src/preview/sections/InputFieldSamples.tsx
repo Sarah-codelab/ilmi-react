@@ -1,5 +1,5 @@
 import { InputField } from '../../components/ui'
-import { ArrowDownIcon, FlagSaIcon } from '../icons'
+import { ArrowDownIcon, FlagSaIcon } from '../../components/icons'
 import { PreviewSection, Sample } from '../PreviewSection'
 
 export function InputFieldSamples() {

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { SegmentedControl } from '../../components/ui'
-import { EmailIcon, PhoneIcon } from '../icons'
+import { EmailIcon, PhoneIcon } from '../../components/icons'
 import { PreviewSection, Sample } from '../PreviewSection'
 
 type Method = 'email' | 'phone'

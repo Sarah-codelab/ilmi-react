@@ -1,5 +1,5 @@
 import { Button } from '../../components/ui'
-import { AppleIcon, GoogleIcon, LoginIcon } from '../icons'
+import { AppleIcon, GoogleIcon, LoginIcon } from '../../components/icons'
 import { PreviewSection, Sample } from '../PreviewSection'
 
 export function ButtonSamples() {

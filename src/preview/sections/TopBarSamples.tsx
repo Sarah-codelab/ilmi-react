@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { IconButton, TopBar } from '../../components/ui'
-import { ArrowLeftIcon, CloseIcon } from '../icons'
+import { ArrowLeftIcon, CloseIcon } from '../../components/icons'
 import { PreviewSection, Sample } from '../PreviewSection'
 
 const back = <IconButton icon={<ArrowLeftIcon />} label="Go back" />

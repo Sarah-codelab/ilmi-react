@@ -33,7 +33,7 @@ Structure). Tests sit next to the code.
 
 **Purpose**: Make the icons shared so a screen can use them.
 
-- [ ] T001 Move src/preview/icons.tsx to src/components/icons.tsx with `git mv` (same exports; the `../assets/icons/` image paths stay valid from the new folder) and update the imports in every file under src/preview/sections/ (research R8)
+- [X] T001 Move src/preview/icons.tsx to src/components/icons.tsx with `git mv` (same exports; the `../assets/icons/` image paths stay valid from the new folder) and update the imports in every file under src/preview/sections/ (research R8)
 
 **Checkpoint**: `npm run lint`, `npm run build`, `npm run test` pass; `/` still shows the preview. Commit: `refactor: move icons to shared components`.
 
