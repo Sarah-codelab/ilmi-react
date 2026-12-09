@@ -1,7 +1,8 @@
-import { useId, useState, type ChangeEvent, type InputHTMLAttributes, type ReactNode } from 'react'
+import { useId, useState, type ChangeEvent, type ComponentPropsWithRef, type ReactNode } from 'react'
 import { cn } from '../../lib/cn'
 
-export interface InputFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
+/** Accepts every <input> prop, including ref (React 19 passes ref as a prop; it reaches the input via the spread). */
+export interface InputFieldProps extends Omit<ComponentPropsWithRef<'input'>, 'size'> {
   /** Shown on the top border and used as the accessible name. Without it, pass aria-label. */
   label?: string
   /** e.g. a flag icon */

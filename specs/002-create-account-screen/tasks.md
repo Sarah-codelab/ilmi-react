@@ -45,11 +45,11 @@ Structure). Tests sit next to the code.
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T002 [P] Add a test to src/components/ui/InputField.test.tsx that passes a `ref` (from `createRef<HTMLInputElement>()`) and asserts `ref.current` is the input and can be focused
-- [ ] T003 Widen `InputFieldProps` to extend `ComponentPropsWithRef<'input'>` (omit `size`) in src/components/ui/InputField.tsx so `ref` reaches the `<input>` through the existing props spread; make T002 pass (research R6)
-- [ ] T004 [P] Update the InputField section of specs/001-design-tokens-components/contracts/components.md to say it accepts `ref` (contracts/create-account.md › Shared component change)
-- [ ] T005 Create src/screens/create-account/CreateAccountScreen.tsx with the static layout from contracts/create-account.md › Screen (TopBar with inert back/close IconButtons, StepProgress 4/1, heading and subtitle, an empty `<form noValidate>` placeholder area, "or continue with", inert Apple/Google outline Buttons, "Already have an account?" and inert "Log in" text-link) using the spacing in research R9 and icons from src/components/icons.tsx
-- [ ] T006 Update src/App.tsx to render `CreateAccountScreen` by default and a `React.lazy` `PreviewPage` inside `Suspense` when `new URLSearchParams(window.location.search).has('preview')` (research R7)
+- [X] T002 [P] Add a test to src/components/ui/InputField.test.tsx that passes a `ref` (from `createRef<HTMLInputElement>()`) and asserts `ref.current` is the input and can be focused
+- [X] T003 Widen `InputFieldProps` to extend `ComponentPropsWithRef<'input'>` (omit `size`) in src/components/ui/InputField.tsx so `ref` reaches the `<input>` through the existing props spread; make T002 pass (research R6)
+- [X] T004 [P] Update the InputField section of specs/001-design-tokens-components/contracts/components.md to say it accepts `ref` (contracts/create-account.md › Shared component change)
+- [X] T005 Create src/screens/create-account/CreateAccountScreen.tsx with the static layout from contracts/create-account.md › Screen (TopBar with inert back/close IconButtons, StepProgress 4/1, heading and subtitle, an empty `<form noValidate>` placeholder area, "or continue with", inert Apple/Google outline Buttons, "Already have an account?" and inert "Log in" text-link) using the spacing in research R9 and icons from src/components/icons.tsx
+- [X] T006 Update src/App.tsx to render `CreateAccountScreen` by default and a `React.lazy` `PreviewPage` inside `Suspense` when `new URLSearchParams(window.location.search).has('preview')` (research R7)
 
 **Checkpoint**: `/` shows the static screen; `/?preview` shows the preview; all gates pass. Commit: `feat: add create account screen shell and inputfield ref`.
 
