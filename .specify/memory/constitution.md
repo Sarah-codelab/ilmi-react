@@ -1,22 +1,4 @@
-<!--
-Sync Impact Report
-- Version change: 1.0.0 → 1.1.0 (MINOR, as requested: new principle + expanded guidance)
-- Modified principles:
-  - II. Component-Driven UI → II. Component-Driven UI (expanded: build reusable primitives
-    such as Button, InputField, TopBar, StepProgress before full screens)
-  - III. Tested Behavior → III. Tested Logic & Forms (scope narrowed: tests required for
-    logic and forms, not for purely visual details)
-  - IV. Accessible & Responsive → IV. Accessible & Mobile-First (375px Figma frame is the
-    baseline; scale up to tablet and desktop)
-- Added principles: VI. Figma as Design Source of Truth (Figma MCP read before building a
-  screen; design values only via Tailwind theme tokens)
-- Added guidance: Development Workflow now requires a commit after each finished feature;
-  Technology Stack documents Tailwind `@theme` tokens
-- Removed sections: none
-- Templates: not modified (dependent templates read the constitution at runtime)
-- Deferred TODOs: none. Note: narrowing Principle III relaxes an existing rule; it is
-  versioned MINOR per the project owner's instruction.
--->
+
 
 # ilmi-react Constitution
 
@@ -118,6 +100,26 @@ keeps the app fast to build, load, and understand.
 **Rationale**: One source of truth prevents design drift, and centralizing design values in
 tokens means a Figma change is applied in one place instead of across every component.
 
+### VII. Web App Across Screen Widths
+
+- ilmi is a web app. Every screen MUST have a deliberate layout for tablet (`md:`) and desktop
+  (`lg:` and above) widths in addition to the 375px mobile layout; stretching or merely
+  centering the mobile layout is acceptable only when it is the intended design for that width.
+- When Figma has a frame for a given width, that frame MUST be read through the Figma MCP
+  server and the layout at that width MUST match it (Principle VI applies in full).
+- When Figma has no frame for a wider width, the layout MAY be designed in code, but it MUST be
+  built only from existing theme tokens and shared components, with no new hardcoded design
+  values and no new tokens invented for it. Such a layout MUST be marked "provisional" (in the
+  plan or tasks, and in the README or validation record) until the designer confirms it or
+  supplies a frame, at which point the frame replaces it.
+- Wider layouts MUST NOT change or break the 375px mobile layout: it MUST keep working and keep
+  matching its Figma frame after any responsive change.
+
+**Rationale**: Users reach ilmi from phones, tablets, and desktops, so every width is part of
+the product. Building unfinished widths only from existing tokens and components keeps them
+consistent with the design system, the "provisional" label makes open design decisions visible,
+and protecting the 375px layout keeps the designed experience intact.
+
 ## Technology Stack & Constraints
 
 - **Build tooling**: Vite with `@vitejs/plugin-react`. Scripts in `package.json` (`dev`,
@@ -149,6 +151,10 @@ tokens means a Figma change is applied in one place instead of across every comp
 - Before merge, all gates MUST pass: `npm run lint`, `npm run build`, and the test suite.
 - Screens and shared components MUST be visually checked against their Figma frame at 375px
   before they are considered finished.
+- Screens MUST also be checked at tablet and desktop widths before they are considered
+  finished: against the Figma frame where one exists, otherwise for use of existing tokens and
+  shared components only, with each provisional layout listed as awaiting designer
+  confirmation.
 - Every pull request MUST be reviewed, and the reviewer MUST confirm compliance with this
   constitution; any deviation MUST be recorded in the plan's Complexity Tracking table with a
   justification.
@@ -168,4 +174,4 @@ tokens means a Figma change is applied in one place instead of across every comp
   verify adherence. Unjustified complexity or violations block merge. The constitution SHOULD
   be reviewed for relevance at least once per quarter.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-09 | **Last Amended**: 2026-12-09
+**Version**: 1.2.0 | **Ratified**: 2026-12-09 | **Last Amended**: 2026-12-10

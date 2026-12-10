@@ -58,7 +58,9 @@ Each screen lives in `src/screens/<screen>/` with its own logic and tests, and i
   - `validation.ts`: format-only rules as pure functions (phone: 9 digits starting with 5, with `0`, `+966` or `00966` accepted; email: one `@` and a dotted domain).
   - `useCreateAccountForm.ts`: validate on submit, then live; focus the invalid field; simulated 1-second send, then a confirmation. Nothing is sent: there is no backend yet.
   - Back, close, Apple, Google and Log in are placeholders until routing and authentication exist.
+  - Tablet and desktop (768px and wider): the screen shows in a centered 480px card with rounded corners, a border and a soft shadow on a tinted page background. **Provisional**: Figma has no frame for these widths, so this layout uses only existing tokens and waits for the designer to confirm it or supply a frame. Below 768px the screen is unchanged and matches Figma.
   - Spec and validation results: `specs/002-create-account-screen/`.
+  - Web layout spec and validation results: `specs/003-create-account-web-layout/`.
 
 There is no router yet: `src/App.tsx` shows the screen, or the lazily loaded preview when the URL has `?preview`.
 
@@ -73,6 +75,8 @@ marked "provisional" on the preview page:
 - The heading font stand-in (see above)
 - Create an account: the Email mode field (one field, placeholder "Email address") and the
   confirmation box are not in the Figma frame
+- Create an account: the tablet and desktop layout (768px and wider): card width, the tinted page
+  background, the border plus shadow, and the card sitting near the top of the page
 - Some Figma border and fill colors are below the 3:1 contrast guideline for UI elements;
   see `specs/001-design-tokens-components/validation.md`
 
