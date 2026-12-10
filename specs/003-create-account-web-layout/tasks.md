@@ -85,7 +85,7 @@ and shadowed on a tinted page; phone and email sign-up work as on mobile (quicks
 
 ### Implementation for User Story 3
 
-- [ ] T006 [P] [US3] Update the Create an account entry under "Screens" in README.md: from 768px the screen shows in a centered card on a tinted page background; this tablet and desktop layout is provisional (no Figma frame) until the designer confirms it or supplies a frame; also add it to the README's list of provisional items
+- [X] T006 [P] [US3] Update the Create an account entry under "Screens" in README.md: from 768px the screen shows in a centered card on a tinted page background; this tablet and desktop layout is provisional (no Figma frame) until the designer confirms it or supplies a frame; also add it to the README's list of provisional items
 
 **Checkpoint**: README updated (validation notes follow in T008). Commit with Phase 6.
 
@@ -93,8 +93,8 @@ and shadowed on a tinted page; phone and email sign-up work as on mobile (quicks
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T007 Run quickstart V2 (no changes to package.json or src/index.css versus `main`), V7 (no sideways scroll at 320, 375, 768, 1280, 1920px), V10 (no hardcoded values in src/screens) and V12 (`/?preview` unaffected); fix in src/screens/create-account/CreateAccountScreen.tsx if needed
-- [ ] T008 Run `npm run lint`, `npm run build`, `npm run test` and record quickstart V1–V12 results in specs/003-create-account-web-layout/validation.md, including a "Provisional" section listing the tablet and desktop layout choices awaiting the designer (page background, border plus shadow, top-aligned card; research R4–R6)
+- [X] T007 Run quickstart V2 (no changes to package.json or src/index.css versus `main`), V7 (no sideways scroll at 320, 375, 768, 1280, 1920px), V10 (no hardcoded values in src/screens) and V12 (`/?preview` unaffected); fix in src/screens/create-account/CreateAccountScreen.tsx if needed
+- [X] T008 Run `npm run lint`, `npm run build`, `npm run test` and record quickstart V1–V12 results in specs/003-create-account-web-layout/validation.md, including a "Provisional" section listing the tablet and desktop layout choices awaiting the designer (page background, border plus shadow, top-aligned card; research R4–R6)
 
 **Checkpoint**: All gates pass. Commit: `docs: validation results for create account web layout`.
 
