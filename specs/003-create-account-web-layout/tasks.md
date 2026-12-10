@@ -33,7 +33,7 @@ Project Structure). No other file under `src/` changes.
 
 **Purpose**: Capture the mobile baseline before any code changes, so US2 can prove nothing moved.
 
-- [ ] T001 Take the baseline 375px screenshot of `/` from the current code (before T002), using a 375px iframe in headless Chrome as described in quickstart.md › Run; keep it outside the repo (scratch folder) and note its path for T004
+- [X] T001 Take the baseline 375px screenshot of `/` from the current code (before T002), using a 375px iframe in headless Chrome as described in quickstart.md › Run; keep it outside the repo (scratch folder) and note its path for T004
 
 **Checkpoint**: Baseline screenshot saved. No commit.
 
@@ -54,8 +54,8 @@ and shadowed on a tinted page; phone and email sign-up work as on mobile (quicks
 
 ### Implementation for User Story 1
 
-- [ ] T002 [US1] In src/screens/create-account/CreateAccountScreen.tsx, wrap the existing root `<div>` in a new classless-on-mobile page wrapper `<div>` and apply the exact `md:` classes from contracts/layout.md › Structure (wrapper: page background, min height, padding; card: replace `md:max-w-sm` with `md:max-w-120`, add `md:min-h-0`, radius, border, shadow), implementing data-model.md › LayoutMode.Card; leave every unprefixed class on the root unchanged (contracts/layout.md › Guarantees 1); add a one-line comment above the wrapper saying the `md:` layout is provisional until the designer confirms it (Guarantees 5)
-- [ ] T003 [US1] Run quickstart V5–V9 in the browser at 768, 1280, 1920 and 1280 × 600px (card width and centering, separation, page background, no stretching, behavior and keyboard order in card mode, vertical scroll in a short window); fix any failure in src/screens/create-account/CreateAccountScreen.tsx using existing tokens only
+- [X] T002 [US1] In src/screens/create-account/CreateAccountScreen.tsx, wrap the existing root `<div>` in a new classless-on-mobile page wrapper `<div>` and apply the exact `md:` classes from contracts/layout.md › Structure (wrapper: page background, min height, padding; card: replace `md:max-w-sm` with `md:max-w-120`, add `md:min-h-0`, radius, border, shadow), implementing data-model.md › LayoutMode.Card; leave every unprefixed class on the root unchanged (contracts/layout.md › Guarantees 1); add a one-line comment above the wrapper saying the `md:` layout is provisional until the designer confirms it (Guarantees 5)
+- [X] T003 [US1] Run quickstart V5–V9 in the browser at 768, 1280, 1920 and 1280 × 600px (card width and centering, separation, page background, no stretching, behavior and keyboard order in card mode, vertical scroll in a short window); fix any failure in src/screens/create-account/CreateAccountScreen.tsx using existing tokens only
 
 **Checkpoint**: Card layout works at all wider widths. Commit: `feat: tablet and desktop card layout for create account screen`.
 
@@ -70,8 +70,8 @@ and shadowed on a tinted page; phone and email sign-up work as on mobile (quicks
 
 ### Implementation for User Story 2
 
-- [ ] T004 [US2] Take a 375px screenshot of `/` after T002 and compare it with the T001 baseline (quickstart V3); then check 320 and 767px (V4), confirming data-model.md › LayoutMode.Mobile applies below 768px; if anything differs, fix src/screens/create-account/CreateAccountScreen.tsx so the only changes are `md:`-prefixed
-- [ ] T005 [US2] Run `npm run test` and confirm all existing tests pass with no edits to any test file (quickstart V1; protects FR-010)
+- [X] T004 [US2] Take a 375px screenshot of `/` after T002 and compare it with the T001 baseline (quickstart V3); then check 320 and 767px (V4), confirming data-model.md › LayoutMode.Mobile applies below 768px; if anything differs, fix src/screens/create-account/CreateAccountScreen.tsx so the only changes are `md:`-prefixed
+- [X] T005 [US2] Run `npm run test` and confirm all existing tests pass with no edits to any test file (quickstart V1; protects FR-010)
 
 **Checkpoint**: Mobile unchanged, behavior protected. Commit only if T004 needed a fix: `fix: keep create account mobile layout unchanged`.
 
